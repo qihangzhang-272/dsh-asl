@@ -54,7 +54,7 @@ ASL 用 **Mode** 保存这样的工作场景。dsh-asl 给它一个可以直接�
 
 ## 开始使用
 
-当前版本为 **0.3.17**。此前基础版已在 **Windows x64、官方 DSH 0.2.1-rc.5** 验收；Windows 桌面版已使用真实模型验证执行进度、写入文件和点击产物预览。macOS／Linux 原生宿主尚未实测。宿主兼容声明为 `>=0.2.1-rc.5 <0.3.0-0`，这个范围不代表每个版本都已实测。商店／GitHub 直装后即使未配置本地路径，也能安全挂载；首次打开会提示准备 ASL 仓库和 Environment。实际读写仍需完成下面的配置。下面走 Windows 路径；完整解释和故障处理见[安装指南](docs/INSTALLATION.md)。
+当前主干版本为 **0.3.18**（新增可调宽度的技能预览与 75%–200% 正文字号缩放、复用上游共享 `packages/asl-canvas` 画板与 `prepack` 构建门禁；最新预打包 GitHub Release 仍为 **v0.3.17**）。此前基础版已在 **Windows x64、官方 DSH 0.2.1-rc.5** 验收；v0.3.17 已在 Windows 桌面版使用真实模型验证执行进度、写入文件和点击产物预览。macOS／Linux 原生宿主尚未实测。宿主兼容声明为 `>=0.2.1-rc.5 <0.3.0-0`，这个范围不代表每个版本都已实测。商店／GitHub 直装后即使未配置本地路径，也能安全挂载；首次打开会提示准备 ASL 仓库和 Environment。实际读写仍需完成下面的配置。下面走 Windows 路径；完整解释和故障处理见[安装指南](docs/INSTALLATION.md)。
 
 安装需要四样东西：能正常打开的 DeepSeek Harness、Git、完整的 ASL 源码目录，以及 ASL 核心程序。使用下面的便携核心时，普通使用者不需要另装 Python 或构建插件。
 
@@ -92,7 +92,7 @@ dsh --version
 dsh plugin --profile desktop add https://github.com/qihangzhang-272/dsh-asl/releases/download/v0.3.17/dsh-asl-workspace-0.3.17.tgz --config.auto-install-peers=false --ignore-scripts
 ```
 
-找不到 `dsh` 时，可使用官方桌面版安装目录下的 `resources/runtime/cli/bin/dsh.cmd`，具体写法见[安装指南](docs/INSTALLATION.md#找不到-dsh-命令)。这一步使用预构建包；安装期间保持 DSH 退出，并在完成下一步配置后再打开。
+找不到 `dsh` 时，可使用官方桌面版安装目录下的 `resources/runtime/cli/bin/dsh.cmd`，具体写法见[安装指南](docs/INSTALLATION.md#找不到-dsh-命令)。上面命令使用最新已发布的预构建 Release 包（`v0.3.17`）；若需直接安装主干 `0.3.18`，可使用仓库地址直装（见[安装指南](docs/INSTALLATION.md#从商店或-github-直装)）或在本地源码目录执行 `npm pack` 后安装生成的 tgz。安装期间保持 DSH 退出，并在完成下一步配置后再打开。
 
 ### 4. 填入三个路径
 
@@ -176,10 +176,10 @@ git submodule update --init --recursive
 npm ci --ignore-scripts --legacy-peer-deps
 npm run build
 npm run test:unit
-npm pack --ignore-scripts
+npm pack
 ```
 
-设置 `ASL_CORE_EXECUTABLE` 为正式核心路径后，`npm test` 可运行含真实保存的集成检查。独立仓库有 61 项单元检查，含核心集成为 62 项；GitHub CI 运行构建、单元检查和打包。发布与首次安装实走记录见 [验证记录](docs/VERIFICATION.md)。
+`npm pack` 会自动执行 `prepack` 门禁（`verify-pack.mjs`），若缺少或产出空的 `dist/client.js` 将中止打包。设置 `ASL_CORE_EXECUTABLE` 为正式核心路径后，`npm test` 可运行含真实保存的集成检查。独立仓库有 63 项单元检查，含核心集成为 64 项；GitHub CI 运行构建、单元检查和打包。发布与首次安装实走记录见 [验证记录](docs/VERIFICATION.md)。
 
 欢迎提交 [Issue](https://github.com/qihangzhang-272/dsh-asl/issues) 或 PR。反馈问题时请写明 DSH 版本、插件版本、操作系统、复现步骤；日志里记得去掉密钥、私人路径和正文。
 

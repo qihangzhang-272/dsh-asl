@@ -16,4 +16,4 @@ jobs:
       - run: npm ci --ignore-scripts --legacy-peer-deps
       - run: npm run build
       - run: npm run test:unit
-      - run: npm pack --ignore-scripts
+      - run: npm pack

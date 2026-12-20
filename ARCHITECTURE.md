@@ -27,7 +27,7 @@ flowchart TB
 
 ## 必须保持的设计约束
 
-- Mode 是工作场景与技能组织，不是自动运行的 DAG。Mermaid 边说明材料、能力或业务关系，不冒充任务执行状态。用途匹配唯一时可选取 Mode，歧义时保留用户选择。
+- Mode 是工作场景与技能组织，支持在同一 Mode 下按场景选择并逐步培养多条具名可选 Workflow（从核心主链自然生长出分支与变体），但绝不把所有任务锁死进单一线性管道，也不在 Harness 中引入自动运行的第二调度器。Mermaid 边说明材料、能力或业务关系，不冒充任务执行状态。用途匹配唯一时可选取 Mode，歧义时保留用户选择。
 - 进入 Mode 直接显示其原有画板。一个节点关联一至两个技能；单击即可侧栏预览与轻量编辑；打开技能进入完整文件页，返回后继续上级画板。既有分支和不同 Mermaid 图型按原文保留。
 - `MODE.md` 是图关系真源，Skill 原目录保存正文、脚本和资源。没有原生 Mermaid 的旧 Mode 通过已有 APP 投影显示，首次编辑才落盘；不另建工作流数据库。
 - UI 与 Agent 走同一领域服务。界面草稿和落盘版本分离；Agent 使用 `context → read → save`，提交上下文修订号与原文指纹。目标切换、未保存草稿或并发变化拒绝旧写入；成功回执来自实际保存。
@@ -60,6 +60,6 @@ flowchart TB
 
 Environment 由使用者维护。插件读写的三个本地路径来自 profile 配置；运行依赖及第一次使用步骤见 [安装指南](docs/INSTALLATION.md)。共享客户端源码固定在 `upstream`，构建从该目录取源码，维护约定见 [UPSTREAM.md](UPSTREAM.md)。
 
-初始愿景、实际能力与验收证据分别记录，不将愿景标成已实现。ASL 总体架构见 [架构真源](https://github.com/qihangzhang-272/asl-harness/blob/39a4735a8ba7c689c10581b517e075ad56fbde8c/docs/asl-architecture-views.md)。独立 `dsh-asl` 仓库是本插件的公开分发入口，核心继续依赖 ASL Harness。
+初始愿景、实际能力与验收证据分别记录，不将愿景标成已实现。ASL 总体架构见 [架构真源](https://github.com/qihangzhang-272/asl-harness/blob/9868bc3850c5dc6415b2e56ab6af0caa3f58d046/docs/asl-architecture-views.md)。独立 `dsh-asl` 仓库是本插件的公开分发入口，核心继续依赖 ASL Harness。
 
 只读 inspection 不授权改写技能；进入预览内编辑后，该文件才成为当前写入目标。预览与完整页共用原有指纹、上下文修订号及草稿门禁。正常业务正文写入会话项目，保存后登记 artifact。产物预览不显示技能/Mode 定义、秘密文件或越界路径。

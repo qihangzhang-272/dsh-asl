@@ -36,7 +36,7 @@ Edges can describe inputs, feedback or branches. They do not record task executi
 
 ## Get started on Windows
 
-Current release: **0.3.17**. The base plugin was verified with **official Windows x64 DSH 0.2.1-rc.5** and the ASL App 0.5.19 portable core. A live model on Windows Desktop wrote and updated a report. Its progress and saved file were visible in the workspace, and clicking the file opened the rendered Markdown. Native macOS and Linux hosts have not been tested. The declared DSH range is `>=0.2.1-rc.5 <0.3.0-0`; only the version above has been tested. Store or GitHub installs mount safely before local paths are configured and show setup instructions. Reading and editing still require the ASL checkout, core and environment described below.
+Current `main` version: **0.3.18** (resizable skill preview panel, 75%–200% reading zoom, shared upstream `packages/asl-canvas`, and `prepack` bundle verification; latest prebuilt GitHub Release remains **v0.3.17**). The base plugin was verified with **official Windows x64 DSH 0.2.1-rc.5** and the ASL App 0.5.19 portable core. On v0.3.17, a live model on Windows Desktop wrote and updated a report; its progress and saved file were visible in the workspace, and clicking the file opened the rendered Markdown. Native macOS and Linux hosts have not been tested. The declared DSH range is `>=0.2.1-rc.5 <0.3.0-0`; only the version above has been tested. Store or GitHub installs mount safely before local paths are configured and show setup instructions. Reading and editing still require the ASL checkout, core and environment described below.
 
 You need a working DeepSeek Harness installation, Git, an ASL source checkout and an ASL core. The portable core below does not require a separate Python installation or a plugin build.
 
@@ -74,7 +74,7 @@ dsh plugin --profile desktop add https://github.com/qihangzhang-272/dsh-asl/rele
 
 If `dsh` is not on PATH, the verified official desktop distribution provides `resources/runtime/cli/bin/dsh.cmd` under its installation directory. In PowerShell, assign that full path to `$dsh` and use `& $dsh` in place of `dsh`.
 
-The prebuilt package needs no install scripts. Peer packages come from the host; disabling automatic peer installation avoids adding another copy of the DSH foundations. The repository is named `dsh-asl`; the installed package remains `dsh-asl-workspace`.
+The command above installs the latest published GitHub Release (`v0.3.17`); to install `0.3.18` directly from `main`, use `https://github.com/qihangzhang-272/dsh-asl` or build locally with `npm pack`. The prebuilt package needs no install scripts. Peer packages come from the host; disabling automatic peer installation avoids adding another copy of the DSH foundations. The repository is named `dsh-asl`; the installed package remains `dsh-asl-workspace`.
 
 ### 4. Configure three paths
 
@@ -141,10 +141,10 @@ git submodule update --init --recursive
 npm ci --ignore-scripts --legacy-peer-deps
 npm run build
 npm run test:unit
-npm pack --ignore-scripts
+npm pack
 ```
 
-Set `ASL_CORE_EXECUTABLE` to a complete ASL App's core and run `npm test` for integration checks. There are 61 unit checks, or 62 including the real core integration. CI runs the build, unit checks and packaging. [Verification notes](docs/VERIFICATION.md) distinguish release, installation and native-host evidence.
+`npm pack` runs the `prepack` gate (`verify-pack.mjs`) to ensure `dist/client.js` exists and is non-empty. Set `ASL_CORE_EXECUTABLE` to a complete ASL App's core and run `npm test` for integration checks. There are 63 unit checks, or 64 including the real core integration. CI runs the build, unit checks and packaging. [Verification notes](docs/VERIFICATION.md) distinguish release, installation and native-host evidence.
 
 Report issues with your OS, DSH version, plugin version and reproduction steps. Remove credentials and private content from logs before posting.
 

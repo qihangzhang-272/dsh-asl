@@ -1,5 +1,13 @@
 # 验证记录
 
+## v0.3.18 同步验证（上游 `9868bc3`）
+
+- 将 `upstream` 子模块从 `621db8b` 更新至 `9868bc3850c5dc6415b2e56ab6af0caa3f58d046`，对齐共享轻画板 `packages/asl-canvas`、0.3.18 预览与缩放 UI、`verify-pack.mjs` 与 `prepack` 打包门禁。
+- 独立分发构建（`npm run build`）通过，产出非空 `dist/client.js`（约 5.51 MB），核验 `MermaidView` 与全部 5 份 CSS（`mermaid.css`、`workspace.css`、`stitch-theme.css`、`preview.css`、`stitch-nodes.css`）均已打进产物。
+- 单元检查（`npm run test:unit`）63 项全部通过（含 `verify-pack.test.cjs`）；另单独核验上游共享画板 `graph-model.test.cjs`（17 项，含多 Workflow 保存保留回归）通过。
+- `npm pack --dry-run --json` 自动触发 `prepack`（`verify-pack.mjs`）通过，核验包内包含 `dist/client.js` 与全部声明文件，无敏感或多余文件。
+- 本轮未在 Windows DSH 桌面宿主内重跑 UI/真实模型对话验收，也未创建新的 GitHub Release 标签；既有 Release 下载链接保持指向已发布的 `v0.3.17`。
+
 ## v0.3.17 桌面回执修复
 
 在 Windows 官方 DSH 桌面版，Product Lab 使用 deepseek-flash 写入一份测试周报，随后更新同一文件。0.3.16 会将成功回执误报为中断。修复后，两轮记录能正确配对，浮窗只列出一份周报，点击可预览最终落盘的正文和表格。

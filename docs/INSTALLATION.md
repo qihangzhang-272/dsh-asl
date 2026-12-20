@@ -1,6 +1,6 @@
 # 安装与排错
 
-第一次用，请从 [README 的开始使用](../README.md#开始使用) 按顺序操作。本页解释容易弄错的路径、命令和配置。以下命令面向 Windows PowerShell；当前实测组合为 DSH 0.2.1-rc.5、插件 0.3.17（已在 Windows 桌面验证真实产物预览）、ASL App 0.5.19／核心 0.4.12。
+第一次用，请从 [README 的开始使用](../README.md#开始使用) 按顺序操作。本页解释容易弄错的路径、命令和配置。以下命令面向 Windows PowerShell；当前仓库主干已同步至插件 **0.3.18**（可通过 GitHub 仓库地址直装或本地 `npm pack` 安装），最近一次发布 Release 与 Windows 桌面真实模型实测组合为 DSH 0.2.1-rc.5、插件 0.3.17、ASL App 0.5.19／核心 0.4.12。
 
 ## 从商店或 GitHub 直装
 
